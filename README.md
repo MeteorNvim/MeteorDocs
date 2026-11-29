@@ -29,3 +29,5 @@ Besides regular Markdown, pages can use:
 Images go in `public/images/` and are referenced as `/images/name.png`.
 
 Pushing to `main` deploys the site.
+
+`content/3.changelog.md` is a copy of MeteorNvim's `CHANGELOG.md`: update it there and copy it over when releasing.
