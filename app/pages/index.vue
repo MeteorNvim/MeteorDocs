@@ -13,10 +13,12 @@ const install = `git clone https://github.com/MeteorNvim/MeteorNvim ~/.config/nv
 nvim`
 
 const extras = [
-  { icon: 'extension', title: 'lazy.nvim', subtitle: 'Lazy-loaded plugins, ~70 ms startup', to: '/editor/plugins' },
+  { icon: 'play_circle', title: 'Run, build & test', subtitle: 'F6, F7, F8, detected from your project or .meteor.json', to: '/editor/projects' },
+  { icon: 'bug_report', title: 'Debugger', subtitle: 'Breakpoints and stepping with F5, F9, F10, F11', to: '/editor/debugging' },
+  { icon: 'terminal', title: 'Floating terminal', subtitle: 'Ctrl+T, plus lazygit on Space g', to: '/editor/terminal' },
+  { icon: 'extension', title: 'lazy.nvim', subtitle: 'Lazy-loaded plugins, fast startup', to: '/editor/plugins' },
   { icon: 'account_tree', title: 'Treesitter', subtitle: 'Highlighting, auto tags and JSX-aware comments', to: '/editor/lsp' },
-  { icon: 'commit', title: 'Git', subtitle: 'gitsigns in the gutter and vim-fugitive', to: '/editor/plugins' },
-  { icon: 'folder_open', title: 'Projects', subtitle: 'nvim-tree, Telescope and recent projects', to: '/editor/maps' },
+  { icon: 'commit', title: 'Git', subtitle: 'gitsigns in the gutter and vim-fugitive', to: '/editor/terminal' },
 ]
 </script>
 
@@ -25,7 +27,9 @@ const extras = [
     <!-- Hero -->
     <section class="flex flex-col items-center pt-12 pb-10 text-center md:pt-20">
       <img :src="logo" alt="MeteorNvim logo" class="mb-6 h-28 w-28 drop-shadow-lg md:h-36 md:w-36">
-      <MChip icon="new_releases" tone="primary" class="mb-5">Now on Neovim 0.12</MChip>
+      <NuxtLink to="/editor/projects" class="mb-5">
+        <MChip icon="new_releases" tone="primary" clickable>New in 2.1: run, build and debug with one key</MChip>
+      </NuxtLink>
       <h1 class="text-display-small font-medium text-on-surface md:text-display-medium">MeteorNvim</h1>
       <p class="mt-3 text-headline-small text-on-surface-variant">
         Neovim, ready for
@@ -46,7 +50,7 @@ const extras = [
           <code>{{ install }}</code>
         </ProsePre>
         <p class="text-center text-body-small text-on-surface-variant">
-          Needs Neovim 0.12+, tree-sitter-cli and a Nerd Font. See the
+          Needs Neovim 0.12+, tree-sitter-cli and a Nerd Font; <code class="font-mono">:checkhealth meteor</code> checks them. See the
           <NuxtLink to="/install" class="text-primary underline underline-offset-2">requirements</NuxtLink>.
         </p>
       </div>
@@ -84,7 +88,7 @@ const extras = [
         <div class="flex h-full flex-col p-6">
           <h2 class="text-title-large font-medium text-on-surface">Your languages</h2>
           <p class="mt-2 mb-5 text-body-medium text-on-surface-variant">
-            One command installs the language server; MeteorNvim does the rest.
+            <code class="font-mono">:MeteorLanguages</code> installs the server, formatter and debugger for each one you pick.
           </p>
           <div class="flex flex-wrap gap-2">
             <NuxtLink v-for="l in [['C / C++','cpp'],['CSS','css'],['HTML','html'],['Java','java'],['JavaScript / TypeScript','javascript'],['JSON','json'],['Python','python'],['Rust','rust'],['Vue','vue'],['Zig','zig']]" :key="l[1]" :to="`/languages/${l[1]}`">
@@ -92,8 +96,8 @@ const extras = [
             </NuxtLink>
           </div>
           <div class="mt-auto pt-6">
-            <ProsePre code=":LspInstall rust_analyzer" language="vim">
-              <code>:LspInstall rust_analyzer</code>
+            <ProsePre code=":MeteorLanguages" language="vim">
+              <code>:MeteorLanguages</code>
             </ProsePre>
           </div>
         </div>

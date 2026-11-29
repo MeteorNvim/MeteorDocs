@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://meteornvim.github.io/MeteorDocs/meteor.schema.json",
+  "title": "MeteorNvim project",
+  "description": "Tasks and debug configurations for a project in MeteorNvim. https://meteornvim.github.io/MeteorDocs/editor/projects",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "tasks": {
+      "description": "Commands to run in the project. F6 runs \"run\", F7 \"build\", F8 \"test\"; Space p picks any of them.",
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          { "type": "string", "description": "Shell command, run from the project root" },
+          {
+            "type": "object",
+            "required": ["cmd"],
+            "additionalProperties": false,
+            "properties": {
+              "cmd": { "type": "string", "description": "Shell command" },
+              "cwd": { "type": "string", "description": "Folder to run it in. Default: the project root" },
+              "env": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Extra environment variables" }
+            }
+          }
+        ]
+      },
+      "properties": {
+        "run": { "description": "Run the project (F6)" },
+        "build": { "description": "Build the project (F7)" },
+        "test": { "description": "Test the project (F8)" }
+      }
+    },
+    "debug": {
+      "description": "Debug configurations for F5, in nvim-dap / VS Code launch.json format.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "name": { "type": "string", "description": "Name shown when picking a configuration" },
+          "type": {
+            "type": "string",
+            "description": "Debug adapter",
+            "examples": ["codelldb", "python", "pwa-node", "delve", "java"]
+          },
+          "request": { "type": "string", "enum": ["launch", "attach"], "default": "launch" },
+          "program": { "type": "string", "description": "Program or file to debug" },
+          "args": { "type": "array", "items": { "type": "string" } },
+          "cwd": { "type": "string" },
+          "env": { "type": "object", "additionalProperties": { "type": "string" } },
+          "preLaunchTask": { "type": "string", "description": "Task to run (and wait for) before debugging, e.g. \"build\"" }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

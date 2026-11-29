@@ -2,8 +2,6 @@
 defineEmits<{ menuClick: []; search: [] }>()
 
 const { theme, cycle } = useM3Theme()
-// The drawer is permanent from md (768px) up, so the menu button only shows below it
-const { isMobile } = useM3Device()
 const { palette, palettes: paletteList, set: setPalette, seed, setSeed, contrast, setContrast } = useM3ColorPalette()
 const logo = useLogo()
 
@@ -33,7 +31,11 @@ const menuRow = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left
 </script>
 
 <template>
-  <MTopAppBar :navigation-icon="isMobile ? 'menu' : undefined" navigation-label="Open menu" bordered @navigation="$emit('menuClick')">
+  <MTopAppBar bordered>
+    <!-- The drawer is permanent from md (768px) up; CSS, not JS, so the static HTML matches every screen -->
+    <template #navigation>
+      <MIconButton icon="menu" label="Open menu" class="md:hidden" @click="$emit('menuClick')" />
+    </template>
     <template #title>
       <NuxtLink to="/" class="flex items-center gap-3">
         <img :src="logo" alt="" class="h-10 w-10">
@@ -61,9 +63,15 @@ const menuRow = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left
 
       <!-- Desktop actions -->
       <div class="hidden items-center sm:flex">
-        <MTooltip :text="`Theme: ${themeLabel}`">
-          <MIconButton :icon="themeIcon" label="Toggle theme" @click="cycle" />
-        </MTooltip>
+        <!-- The theme lives in the browser: the static HTML can't know it -->
+        <ClientOnly>
+          <MTooltip :text="`Theme: ${themeLabel}`">
+            <MIconButton :icon="themeIcon" label="Toggle theme" @click="cycle" />
+          </MTooltip>
+          <template #fallback>
+            <MIconButton icon="brightness_auto" label="Toggle theme" />
+          </template>
+        </ClientOnly>
 
         <MMenu>
           <template #trigger="{ open }">
