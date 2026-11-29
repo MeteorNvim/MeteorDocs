@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+@import 'material-symbols/outlined.css';
+@import '@m3ui-vue/m3ui-vue/theme';
+@import '@m3ui-vue/m3ui-vue/palettes';
+
+@source '../../content';
+
+/* Shiki: follow the m3ui dark class */
+html.dark .shiki,
+html.dark .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: transparent !important;
+}
+.shiki,
+.shiki span {
+  background-color: transparent !important;
+}

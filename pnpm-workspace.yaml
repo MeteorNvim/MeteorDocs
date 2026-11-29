@@ -1,0 +1,7 @@
+allowBuilds:
+  esbuild: true
+  '@parcel/watcher': true
+
+# Our own packages are often used right after release, inside pnpm's one-day release-age window
+minimumReleaseAgeExclude:
+  - '@m3ui-vue/*'
