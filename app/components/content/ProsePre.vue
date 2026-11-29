@@ -24,6 +24,6 @@ const langLabel = computed(() => ({ vim: 'Vim', lua: 'Lua', bash: 'Shell', sh: '
 </template>
 
 <style>
-.code-block pre code .line { display: inline-block; min-width: 100%; }
+.code-block pre code .line { display: block; min-height: 1lh; }
 .code-block pre code .line.highlight { background: color-mix(in srgb, var(--color-primary) 12%, transparent); }
 </style>
