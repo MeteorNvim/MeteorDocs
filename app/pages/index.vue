@@ -7,14 +7,50 @@ useSeoMeta({
 
 const logo = useLogo()
 
-const languages = ['Rust', 'TypeScript', 'Vue', 'Python', 'C++', 'Zig', 'Java', 'HTML & CSS']
+const languages = ['Rust', 'TypeScript', 'Go', 'Python', 'C++', 'Zig', 'C#', 'Kotlin', 'Vue', 'Java']
+
+// Every page in content/3.languages
+const languagePages = [
+  ['Bash / Shell', 'bash'],
+  ['C / C++', 'cpp'],
+  ['C#', 'csharp'],
+  ['CSS / SCSS', 'css'],
+  ['Dart / Flutter', 'dart'],
+  ['Docker', 'docker'],
+  ['Elixir', 'elixir'],
+  ['Go', 'go'],
+  ['Haskell', 'haskell'],
+  ['HTML', 'html'],
+  ['Java', 'java'],
+  ['JavaScript / TypeScript', 'javascript'],
+  ['JSON / YAML', 'json'],
+  ['Kotlin', 'kotlin'],
+  ['LaTeX', 'latex'],
+  ['Lua', 'lua'],
+  ['Markdown', 'markdown'],
+  ['Nix', 'nix'],
+  ['OCaml', 'ocaml'],
+  ['PHP', 'php'],
+  ['Python', 'python'],
+  ['Ruby', 'ruby'],
+  ['Rust', 'rust'],
+  ['SQL', 'sql'],
+  ['Svelte', 'svelte'],
+  ['Swift', 'swift'],
+  ['Terraform', 'terraform'],
+  ['TOML', 'toml'],
+  ['Vue', 'vue'],
+  ['XML', 'xml'],
+  ['Zig', 'zig'],
+]
 
 const install = `git clone https://github.com/MeteorNvim/MeteorNvim ~/.config/nvim
 nvim`
 
 const extras = [
-  { icon: 'play_circle', title: 'Run, build & test', subtitle: 'F6, F7, F8, detected from your project or .meteor.json', to: '/editor/projects' },
-  { icon: 'bug_report', title: 'Debugger', subtitle: 'Breakpoints and stepping with F5, F9, F10, F11', to: '/editor/debugging' },
+  { icon: 'play_circle', title: 'Run, build & test', subtitle: 'F6, F7, F8 for projects and single files, errors to the quickfix list', to: '/editor/projects' },
+  { icon: 'bug_report', title: 'Debugger', subtitle: 'Breakpoints and stepping with F5, F9, F10, F11, values inline', to: '/editor/debugging' },
+  { icon: 'science', title: 'Testing', subtitle: 'Run tests with Space T, check programs against input/output cases', to: '/editor/testing' },
   { icon: 'terminal', title: 'Floating terminal', subtitle: 'Ctrl+T, plus lazygit on Space g', to: '/editor/terminal' },
   { icon: 'extension', title: 'lazy.nvim', subtitle: 'Lazy-loaded plugins, fast startup', to: '/editor/plugins' },
   { icon: 'account_tree', title: 'Treesitter', subtitle: 'Highlighting, auto tags and JSX-aware comments', to: '/editor/lsp' },
@@ -91,7 +127,7 @@ const extras = [
             <code class="font-mono">:MeteorLanguages</code> installs the server, formatter and debugger for each one you pick.
           </p>
           <div class="flex flex-wrap gap-2">
-            <NuxtLink v-for="l in [['C / C++','cpp'],['CSS','css'],['HTML','html'],['Java','java'],['JavaScript / TypeScript','javascript'],['JSON','json'],['Python','python'],['Rust','rust'],['Vue','vue'],['Zig','zig']]" :key="l[1]" :to="`/languages/${l[1]}`">
+            <NuxtLink v-for="l in languagePages" :key="l[1]" :to="`/languages/${l[1]}`">
               <MChip clickable icon="code">{{ l[0] }}</MChip>
             </NuxtLink>
           </div>
